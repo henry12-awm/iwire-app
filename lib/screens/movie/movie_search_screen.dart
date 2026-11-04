@@ -14,49 +14,174 @@ class _MovieSearchScreenState extends State<MovieSearchScreen> {
 
   final List<Map<String, dynamic>> _allMovies = [
     {
-      'title': 'Titanic',
-      'poster': 'https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg',
-      'desc': 'A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.',
-      'rating': '9.5 / 10',
+      'title': 'Titanic: 4K Remaster',
+      'poster': 'assets/images/MovieImages/titanic.jpg',
+      'isAsset': true,
+      'desc': 'Winner of 11 Oscars. Nothing on earth could come between them on the maiden voyage.',
+      'rating': '9.9 / 10',
       'year': '1997',
-      'genre': 'Romance • Drama • History',
-      'plot': 'A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.',
+      'duration': '3h 14m',
+      'ageRating': 'PG-13',
+      'matchScore': '99% Match',
+      'quality': '4K Ultra HD • HDR10',
+      'director': 'James Cameron',
+      'genre': 'Romance • Drama • Historical',
+      'genreList': ['Romance', 'Drama', 'Historical', 'Blockbuster'],
+      'plot': '84 years later, a 100-year-old woman named Rose tells the story to her granddaughter about her life set in April 1912 on the ship Titanic and her tragic love affair with Jack Dawson.',
+      'videoUrl': 'https://s3b-assets-bucket.s3.amazonaws.com/test-videos/TearsOfSteel.mp4',
+      'casts': [
+        {
+          'name': 'Leonardo DiCaprio',
+          'role': 'Jack Dawson',
+          'image': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Kate Winslet',
+          'role': 'Rose DeWitt Bukater',
+          'image': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Billy Zane',
+          'role': 'Caledon Hockley',
+          'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'James Cameron',
+          'role': 'Director',
+          'image': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80',
+        },
+      ],
     },
     {
       'title': 'The Dark Knight',
-      'poster': 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
-      'desc': 'Batman raises the stakes in his war on crime with the help of Lt. Jim Gordon and District Attorney Harvey Dent.',
-      'rating': '9.0 / 10',
+      'poster': 'assets/images/MovieImages/the_dark_knight.jpg',
+      'isAsset': true,
+      'desc': 'Batman battles the criminal mastermind Joker who seeks to plunge Gotham into chaos.',
+      'rating': '9.8 / 10',
       'year': '2008',
-      'genre': 'Action • Crime • Drama',
-      'plot': 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological tests.',
+      'duration': '2h 32m',
+      'ageRating': 'PG-13',
+      'matchScore': '98% Match',
+      'quality': '4K Ultra HD • IMAX',
+      'director': 'Christopher Nolan',
+      'genre': 'Action • Crime • Thriller',
+      'genreList': ['Action', 'Crime', 'Thriller', 'Drama'],
+      'plot': 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.',
+      'videoUrl': 'https://s3b-assets-bucket.s3.amazonaws.com/test-videos/TearsOfSteel.mp4',
+      'casts': [
+        {
+          'name': 'Christian Bale',
+          'role': 'Bruce Wayne / Batman',
+          'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Heath Ledger',
+          'role': 'The Joker',
+          'image': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Christopher Nolan',
+          'role': 'Director',
+          'image': 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&auto=format&fit=crop&q=80',
+        },
+      ],
     },
     {
-      'title': 'Inception',
-      'poster': 'https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',
-      'desc': 'A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.',
-      'rating': '8.8 / 10',
-      'year': '2010',
-      'genre': 'Action • Sci-Fi • Adventure',
-      'plot': 'Dom Cobb is a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets.',
+      'title': 'Tears of Steel',
+      'poster': 'assets/images/MovieImages/tears_of_steel.jpg',
+      'isAsset': true,
+      'desc': 'In a dystopian future Amsterdam, a team of scientists and fighters attempts to rescue humanity.',
+      'rating': '9.3 / 10',
+      'year': '2024',
+      'duration': '1h 48m',
+      'ageRating': 'PG-13',
+      'matchScore': '96% Match',
+      'quality': '4K Ultra HD',
+      'director': 'Ian Hubert',
+      'genre': 'Sci-Fi • Cyberpunk • Action',
+      'genreList': ['Sci-Fi', 'Cyberpunk', 'Action', 'Thriller'],
+      'plot': 'In a dystopian future Amsterdam, a courageous team of scientists and fighters attempts to rescue humanity from robotic destruction by altering a crucial memory.',
+      'videoUrl': 'https://s3b-assets-bucket.s3.amazonaws.com/test-videos/TearsOfSteel.mp4',
+      'casts': [
+        {
+          'name': 'Derek de Lint',
+          'role': 'Old Thom',
+          'image': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Vanja Rukavina',
+          'role': 'Thom',
+          'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Denise Rebergen',
+          'role': 'Celia',
+          'image': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Ian Hubert',
+          'role': 'Director',
+          'image': 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80',
+        },
+      ],
     },
     {
-      'title': 'Get Out',
-      'poster': 'https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg',
-      'desc': 'A young African-American visits his white girlfriend’s parents for the weekend, where his simmering uneasiness turns into terror.',
-      'rating': '8.5 / 10',
-      'year': '2017',
-      'genre': 'Mystery • Thriller • Horror',
-      'plot': 'A young African-American visits his white girlfriend’s parents for the weekend, where his simmering uneasiness turns into nightmare reality.',
+      'title': 'Sintel: Dragon Saga',
+      'poster': 'assets/images/MovieImages/sintel.jpg',
+      'isAsset': true,
+      'desc': 'A fearless journey across perilous snowy lands in search of a lost baby dragon companion.',
+      'rating': '9.5 / 10',
+      'year': '2024',
+      'duration': '1h 15m',
+      'ageRating': 'PG',
+      'matchScore': '94% Match',
+      'quality': '1080p Full HD',
+      'director': 'Colin Levy',
+      'genre': 'Animation • Fantasy • Action',
+      'genreList': ['Animation', 'Fantasy', 'Action', 'Drama'],
+      'plot': 'A lonely young warrior named Sintel embarks on a treacherous journey across freezing mountain peaks and barren deserts to rescue her beloved baby dragon companion.',
+      'videoUrl': 'https://s3b-assets-bucket.s3.amazonaws.com/test-videos/Sintel.mp4',
+      'casts': [
+        {
+          'name': 'Halina Reijn',
+          'role': 'Sintel (Voice)',
+          'image': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Thom Hoffman',
+          'role': 'Shaman (Voice)',
+          'image': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
+        },
+        {
+          'name': 'Colin Levy',
+          'role': 'Director',
+          'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        },
+      ],
     },
     {
-      'title': 'The Batman',
-      'poster': 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg',
-      'desc': 'When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate.',
-      'rating': '8.2 / 10',
-      'year': '2022',
-      'genre': 'Action • Crime • Mystery',
-      'plot': 'When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city hidden corruption.',
+      'title': 'Big Buck Bunny',
+      'poster': 'assets/images/MovieImages/big_buck_bunny.jpg',
+      'isAsset': true,
+      'desc': 'A gentle giant rabbit devises hilarious traps to teach forest bullies a lesson.',
+      'rating': '9.1 / 10',
+      'year': '2024',
+      'duration': '1h 05m',
+      'ageRating': 'All Ages',
+      'matchScore': '92% Match',
+      'quality': '1080p Full HD',
+      'director': 'Sacha Goedegebure',
+      'genre': 'Animation • Comedy • Adventure',
+      'genreList': ['Animation', 'Comedy', 'Adventure', 'Family'],
+      'plot': 'When a gentle giant rabbit has his peaceful sunny morning disrupted by three mischievous forest bullies, he devises brilliant and hilarious traps.',
+      'videoUrl': 'https://s3b-assets-bucket.s3.amazonaws.com/test-videos/BigBuckBunny.mp4',
+      'casts': [
+        {
+          'name': 'Sacha Goedegebure',
+          'role': 'Director',
+          'image': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        },
+      ],
     },
   ];
 
@@ -75,11 +200,20 @@ class _MovieSearchScreenState extends State<MovieSearchScreen> {
         _searchResults = List.from(_allMovies);
       });
     } else {
+      final q = query.toLowerCase().trim();
       setState(() {
         _searchResults = _allMovies.where((m) {
-          final title = (m['title'] as String).toLowerCase();
-          final genre = (m['genre'] as String).toLowerCase();
-          return title.contains(query.toLowerCase()) || genre.contains(query.toLowerCase());
+          final title = (m['title'] as String? ?? '').toLowerCase();
+          final genre = (m['genre'] as String? ?? '').toLowerCase();
+          final director = (m['director'] as String? ?? '').toLowerCase();
+          final casts = (m['casts'] as List<dynamic>?)
+                  ?.map((c) => (c['name'] as String? ?? '').toLowerCase())
+                  .join(' ') ??
+              '';
+          return title.contains(q) ||
+              genre.contains(q) ||
+              director.contains(q) ||
+              casts.contains(q);
         }).toList();
       });
     }
@@ -214,33 +348,46 @@ class _MovieSearchScreenState extends State<MovieSearchScreen> {
                             // Movie Poster Thumbnail
                             ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.network(
-                                movie['poster'] as String,
-                                width: 68,
-                                height: 76,
-                                fit: BoxFit.cover,
-                                loadingBuilder: (context, child, loadingProgress) {
-                                  if (loadingProgress == null) return child;
-                                  return Container(
-                                    width: 68,
-                                    height: 76,
-                                    color: const Color(0xFF1B2E48),
-                                    child: const Center(
-                                      child: SizedBox(
-                                        width: 18,
-                                        height: 18,
-                                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF00A3FF)),
+                              child: (movie['isAsset'] == true || (movie['poster'] as String).startsWith('assets/'))
+                                  ? Image.asset(
+                                      movie['poster'] as String,
+                                      width: 68,
+                                      height: 76,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                                        'assets/images/stranger_worlds_hero.jpg',
+                                        width: 68,
+                                        height: 76,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : Image.network(
+                                      movie['poster'] as String,
+                                      width: 68,
+                                      height: 76,
+                                      fit: BoxFit.cover,
+                                      loadingBuilder: (context, child, loadingProgress) {
+                                        if (loadingProgress == null) return child;
+                                        return Container(
+                                          width: 68,
+                                          height: 76,
+                                          color: const Color(0xFF1B2E48),
+                                          child: const Center(
+                                            child: SizedBox(
+                                              width: 18,
+                                              height: 18,
+                                              child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF00A3FF)),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                                        'assets/images/stranger_worlds_hero.jpg',
+                                        width: 68,
+                                        height: 76,
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
-                                  );
-                                },
-                                errorBuilder: (context, error, stackTrace) => Container(
-                                  width: 68,
-                                  height: 76,
-                                  color: const Color(0xFF1B2E48),
-                                  child: const Icon(Icons.movie, color: Colors.white),
-                                ),
-                              ),
                             ),
                             const SizedBox(width: 14),
 

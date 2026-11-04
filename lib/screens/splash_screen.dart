@@ -144,6 +144,27 @@ class _SplashScreenState extends State<SplashScreen>
                       letterSpacing: -0.4,
                     ),
                   ),
+                  const SizedBox(height: 14),
+                  // Visible build marker to confirm the latest TestFlight build
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF00A3FF).withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0xFF00A3FF).withValues(alpha: 0.6),
+                      ),
+                    ),
+                    child: Text(
+                      'BUILD 6 • NEW',
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF00A3FF),
+                        letterSpacing: 1.2,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
