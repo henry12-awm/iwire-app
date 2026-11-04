@@ -12,6 +12,7 @@ import 'screens/movie/movie_screen.dart';
 import 'screens/music_screen.dart';
 import 'theme/app_theme.dart';
 
+import 'core/app_services.dart';
 import 'services/user_profile_service.dart';
 
 void main() async {
@@ -24,6 +25,9 @@ void main() async {
   
   // Initialize user profile and session persistence
   await UserProfileService.instance.init();
+
+  // Wires the API client, session store and repositories used by the auth flow.
+  AppServices.configure();
 
   // Set system navigation and status bar style
   SystemChrome.setSystemUIOverlayStyle(

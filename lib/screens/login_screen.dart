@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../widgets/iwire_background.dart';
 import '../widgets/social_icons.dart';
+import '../core/api/api_exception.dart';
+import '../core/app_services.dart';
 import '../services/user_profile_service.dart';
 import 'selection_screen.dart';
 
@@ -17,6 +19,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
   String? _errorMessage;
   bool _obscurePassword = true;
+  bool _isBusy = false;
+
+  static final RegExp _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   @override
   void dispose() {
@@ -25,58 +30,67 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
+    if (_isBusy) return;
+
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
-    // Reset error state
     setState(() {
       _errorMessage = null;
     });
 
     if (email.isEmpty) {
-      setState(() {
-        _errorMessage = 'Please enter your email address.';
-      });
-      _showErrorSnackBar('Please enter your email address.');
+      _setError('Please enter your email address.');
+      return;
+    }
+
+    if (!_emailPattern.hasMatch(email)) {
+      _setError('Please enter a valid email address.');
       return;
     }
 
     if (password.isEmpty) {
-      setState(() {
-        _errorMessage = 'Please enter your password.';
-      });
-      _showErrorSnackBar('Please enter your password.');
+      _setError('Please enter your password.');
       return;
     }
 
-    // Verify credentials
-    const validEmail = 'iwiredigital@gmail.com';
-    const validPassword = '12345678';
+    setState(() => _isBusy = true);
 
-    if (email.toLowerCase() != validEmail.toLowerCase()) {
-      setState(() {
-        _errorMessage = 'No user found with this email.';
-      });
-      _showErrorSnackBar('No user found with this email.');
-      return;
+    try {
+      final user = await AppServices.authController.signIn(
+        email: email,
+        password: password,
+      );
+
+      // Keep the existing local profile service in sync so the screens that still read from
+      // it (library, profile, now playing) reflect the signed-in account.
+      UserProfileService.instance.login(
+        email: user.email,
+        name: user.displayName,
+      );
+
+      if (!mounted) return;
+      _navigateToNext();
+    } on ApiException catch (error) {
+      _setError(error.message);
+    } catch (_) {
+      _setError('Something went wrong. Please try again.');
+    } finally {
+      if (mounted) {
+        setState(() => _isBusy = false);
+      }
     }
+  }
 
-    if (password != validPassword) {
-      setState(() {
-        _errorMessage = 'Incorrect password. Please try again.';
-      });
-      _showErrorSnackBar('Incorrect password. Please try again.');
-      return;
-    }
+  void _setError(String message) {
+    if (!mounted) return;
+    setState(() => _errorMessage = message);
+    _showErrorSnackBar(message);
+  }
 
-    // Successful login
-    UserProfileService.instance.login(
-      email: 'iwiredigital@gmail.com',
-      name: 'iWire Digital',
-    );
-
-    _navigateToNext();
+  void _showSocialUnavailable() {
+    _setError('Social sign-in is not enabled in this build yet.');
   }
 
   void _showErrorSnackBar(String message) {
@@ -140,19 +154,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     backgroundColor: const Color(0xFF007AFF),
                     textColor: Colors.white,
                     icon: const FacebookLogo(size: 19, color: Colors.white),
-                    onTap: () {
-                      UserProfileService.instance.login(email: 'iwiredigital@gmail.com', name: 'iWire Digital');
-                      _navigateToNext();
-                    },
+                    onTap: _showSocialUnavailable,
                   ),
 
                   const SizedBox(height: 14),
 
                   // 2. Continue With Google Button
-                  _buildGoogleButton(onTap: () {
-                    UserProfileService.instance.login(email: 'iwiredigital@gmail.com', name: 'iWire Digital');
-                    _navigateToNext();
-                  }),
+                  _buildGoogleButton(onTap: _showSocialUnavailable),
 
                   const SizedBox(height: 28),
 
@@ -249,7 +257,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
-                      onPressed: _handleLogin,
+                      onPressed: _isBusy ? null : _handleLogin,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF00A3FF),
                         foregroundColor: Colors.white,
@@ -258,14 +266,23 @@ class _LoginScreenState extends State<LoginScreen> {
                           borderRadius: BorderRadius.circular(30),
                         ),
                       ),
-                      child: Text(
-                        'Login',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
+                      child: _isBusy
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.4,
+                                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                          : Text(
+                              'Login',
+                              style: GoogleFonts.inter(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
                   ),
 
@@ -276,7 +293,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Password reset link sent!'),
+                          content: Text('Password reset is not enabled yet.'),
                           duration: Duration(seconds: 2),
                         ),
                       );
